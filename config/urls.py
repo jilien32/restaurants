@@ -14,7 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-# config/urls.py
+#config / urls.py
 
 from django.contrib import admin
 from django.urls import path, include
@@ -22,5 +22,7 @@ from restaurants.urls import router as restaurants_router
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include(restaurants_router.urls)) # 추가
+    path('users/', include('users.urls')),
+    path('', include(restaurants_router.urls)),
+    path('', include('reviews.urls')),
 ]

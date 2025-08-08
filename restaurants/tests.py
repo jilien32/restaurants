@@ -1,11 +1,11 @@
-# restaurants/tests.py
-
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from rest_framework.test import APITestCase
 from restaurants.models import Restaurant
 from django.urls import reverse
 
-class RestaurantModelTest(TestCase):
+
+class RestaurantModelTestCase(TestCase):
     def setUp(self):
         self.restaurant_info = {
             "name": "Test Restaurant",
@@ -17,6 +17,7 @@ class RestaurantModelTest(TestCase):
             "last_order": "21:00:00",
             "regular_holiday": "MON"
         }
+
     def test_create_restaurant(self):
         restaurant = Restaurant.objects.create(**self.restaurant_info)
 
@@ -31,6 +32,7 @@ class RestaurantModelTest(TestCase):
         self.assertEqual(restaurant.regular_holiday, self.restaurant_info['regular_holiday'])
         self.assertEqual(restaurant.__str__(), self.restaurant_info['name'])
 
+
 class RestaurantViewTestCase(APITestCase):
     def setUp(self):
         self.restaurant_info = {
@@ -43,6 +45,9 @@ class RestaurantViewTestCase(APITestCase):
             "last_order": "21:00:00",
             "regular_holiday": "MON"
         }
+
+        self.user = get_user_model().objects.create_user(email='test@example.com', password='password1234')
+        self.client.login(email='test@example.com', password='password1234')
 
     def test_restaurant_list_view(self):
         url = reverse('restaurant-list')
