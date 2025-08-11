@@ -1,3 +1,5 @@
+# restaurants/tests.py
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from rest_framework.test import APITestCase
@@ -8,14 +10,14 @@ from django.urls import reverse
 class RestaurantModelTestCase(TestCase):
     def setUp(self):
         self.restaurant_info = {
-            "name": "Test Restaurant",
-            "description": "Test Description",
-            "address":  "Test Address",
-            "contact": "Test Contact",
-            "open_time": "10:00:00",
-            "close_time": "22:00:00",
-            "last_order": "21:00:00",
-            "regular_holiday": "MON"
+        "name": "Test Restaurant",
+        "description": "Test Description",
+        "address":  "Test Address",
+        "contact": "Test Contact",
+        "open_time": "10:00:00",
+        "close_time": "22:00:00",
+        "last_order": "21:00:00",
+        "regular_holiday": "MON"
         }
 
     def test_create_restaurant(self):
@@ -30,20 +32,20 @@ class RestaurantModelTestCase(TestCase):
         self.assertEqual(restaurant.close_time, self.restaurant_info['close_time'])
         self.assertEqual(restaurant.last_order, self.restaurant_info['last_order'])
         self.assertEqual(restaurant.regular_holiday, self.restaurant_info['regular_holiday'])
-        self.assertEqual(restaurant.__str__(), self.restaurant_info['name'])
+        self.assertEqual(str(restaurant), self.restaurant_info['name'])
 
 
 class RestaurantViewTestCase(APITestCase):
     def setUp(self):
         self.restaurant_info = {
-            "name": "Test Restaurant",
-            "description": "Test Description",
-            "address":  "Test Address",
-            "contact": "Test Contact",
-            "open_time": "10:00:00",
-            "close_time": "22:00:00",
-            "last_order": "21:00:00",
-            "regular_holiday": "MON"
+        "name": "Test Restaurant",
+        "description": "Test Description",
+        "address":  "Test Address",
+        "contact": "Test Contact",
+        "open_time": "10:00:00",
+        "close_time": "22:00:00",
+        "last_order": "21:00:00",
+        "regular_holiday": "MON"
         }
 
         self.user = get_user_model().objects.create_user(email='test@example.com', password='password1234')
@@ -87,14 +89,14 @@ class RestaurantViewTestCase(APITestCase):
         restaurant = Restaurant.objects.create(**self.restaurant_info)
         url = reverse('restaurant-detail', kwargs={'pk': restaurant.id})
         updated_restaurant_info = {
-            "name": "Updated Restaurant",
-            "description": "Updated Description",
-            "address":  "Updated Address",
-            "contact": "Updated Contact",
-            "open_time": "11:00:00",
-            "close_time": "23:00:00",
-            "last_order": "22:00:00",
-            "regular_holiday": "TUE"
+        "name": "Updated Restaurant",
+        "description": "Updated Description",
+        "address":  "Updated Address",
+        "contact": "Updated Contact",
+        "open_time": "11:00:00",
+        "close_time": "23:00:00",
+        "last_order": "22:00:00",
+        "regular_holiday": "TUE"
         }
 
         response = self.client.put(url, updated_restaurant_info, format='json')

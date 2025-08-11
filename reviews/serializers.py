@@ -1,3 +1,5 @@
+# reviews/serializers.py
+
 from rest_framework import serializers
 from restaurants.serializers import RestaurantSerializer
 from reviews.models import Review
